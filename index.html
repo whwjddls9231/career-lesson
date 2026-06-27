@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>진로교육 인터랙티브 수업</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main id="app" class="app">
+      <section id="joinView" class="join-view">
+        <div class="join-panel">
+          <p class="eyebrow">진로교육 웹앱</p>
+          <h1>직업의 중요성</h1>
+          <p class="intro">교사용 수업을 만들고 학생용 공유 주소를 안내합니다.</p>
+          <form id="joinForm" class="join-form">
+            <label class="school-field"><span>학교</span><div class="affix-input"><input id="schoolInput" placeholder="예: 미래" required /><strong>초등학교</strong></div></label>
+            <div class="class-fields">
+              <label><span>학년</span><div class="affix-input"><input id="gradeInput" inputmode="numeric" pattern="[0-9]*" min="1" max="6" placeholder="5" required /><strong>학년</strong></div></label>
+              <label><span>반</span><div class="affix-input"><input id="classInput" inputmode="numeric" pattern="[0-9]*" min="1" placeholder="2" required /><strong>반</strong></div></label>
+            </div>
+            <button id="createLessonButton" class="primary-button" type="submit">수업 생성</button>
+          </form>
+          <div id="linkBox" class="link-box" hidden>
+            <p>학생용 공유 주소</p>
+            <div class="link-row"><input id="studentLink" readonly /><button id="copyStudent" type="button">학생용 복사</button></div>
+            <button id="enterLessonButton" class="primary-button enter-button" type="button">수업 입장</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="lessonView" class="lesson-view" hidden>
+        <header class="topbar">
+          <div>
+            <p id="roomLabel" class="room-label"></p>
+            <h2 id="chapterTitle"></h2>
+          </div>
+          <div class="top-actions">
+            <span id="roleBadge" class="role-badge"></span>
+            <button id="homeButton" class="ghost-button" type="button">처음</button>
+          </div>
+        </header>
+
+        <section id="teacherFocusScreen" class="teacher-focus-screen" hidden><div><p>선생님 화면을 보세요</p></div></section>
+        <section id="forcedFocusScreen" class="forced-focus-screen" hidden><div><p>키보드와 마우스에서 손을 떼고 선생님에게 집중하세요!</p></div></section>
+        <section id="slideStage" class="slide-stage" aria-live="polite"></section>
+
+        <footer class="controlbar">
+          <button id="prevButton" class="icon-button" type="button" title="이전 페이지" aria-label="이전 페이지">‹</button>
+          <div class="progress"><span id="progressLabel"></span><div class="progress-track"><div id="progressFill"></div></div></div>
+          <button id="nextButton" class="icon-button" type="button" title="다음 페이지" aria-label="다음 페이지">›</button>
+          <button id="hideControlsButton" class="hide-controls-button" type="button" title="배너 숨기기" aria-label="배너 숨기기">⌄</button>
+        </footer>
+        <button id="showControlsButton" class="show-controls-button" type="button" title="배너 보이기" aria-label="배너 보이기" hidden>⌃</button>
+        <button id="focusButton" class="focus-button" type="button" title="교사에게 집중" aria-label="교사에게 집중">!</button>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
